@@ -1,0 +1,15 @@
+name: build-deck
+on:
+  workflow_dispatch:
+  push:
+    paths: ["data/**", "src/**"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/build.py --html --anki --mock 5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: techscreen
+          path: out/
