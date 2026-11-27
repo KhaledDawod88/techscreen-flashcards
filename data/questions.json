@@ -1,0 +1,119 @@
+[
+  {
+    "id": "sql-01",
+    "topic": "SQL",
+    "level": "easy",
+    "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+    "answer": "INNER JOIN returns only rows that match in both tables. LEFT JOIN returns every row from the left table and fills the right-side columns with NULL when there is no match.",
+    "follow_up": "Which join would you use to find customers who never placed an order?",
+    "red_flag": "Saying LEFT JOIN returns 'more columns'. The difference is which rows are kept."
+  },
+  {
+    "id": "sql-02",
+    "topic": "SQL",
+    "level": "easy",
+    "question": "What is the difference between WHERE and HAVING?",
+    "answer": "WHERE filters rows before grouping. HAVING filters groups after GROUP BY, so it can use aggregates such as COUNT(*) or SUM(x).",
+    "follow_up": "Can you put an aggregate in WHERE? Why not?",
+    "red_flag": "Mixing them up, or saying HAVING is just a slower WHERE."
+  },
+  {
+    "id": "sql-03",
+    "topic": "SQL",
+    "level": "medium",
+    "question": "How do you find duplicate rows by email in a users table?",
+    "answer": "GROUP BY email HAVING COUNT(*) > 1 lists the duplicated emails. To see the full rows, join that result back to the table or use COUNT(*) OVER (PARTITION BY email).",
+    "follow_up": "How would you delete the duplicates and keep the oldest row?",
+    "red_flag": "Using DISTINCT only. DISTINCT hides duplicates, it does not find them."
+  },
+  {
+    "id": "sql-04",
+    "topic": "SQL",
+    "level": "medium",
+    "question": "ROW_NUMBER, RANK and DENSE_RANK: what is the difference?",
+    "answer": "All three number rows inside a window. ROW_NUMBER gives unique numbers even for ties. RANK gives ties the same number and then skips numbers. DENSE_RANK gives ties the same number without skipping.",
+    "follow_up": "Which one gives you the top 3 salaries per department with ties included?",
+    "red_flag": "Not knowing that ties change the numbering."
+  },
+  {
+    "id": "sql-05",
+    "topic": "SQL",
+    "level": "medium",
+    "question": "How does NULL behave in comparisons, and how do you test for it?",
+    "answer": "NULL means unknown, so NULL = NULL is not true. Use IS NULL or IS NOT NULL. Aggregates such as SUM and AVG ignore NULLs, and COUNT(column) skips them while COUNT(*) does not.",
+    "follow_up": "What does NOT IN return if the list contains a NULL?",
+    "red_flag": "Writing = NULL in a filter."
+  },
+  {
+    "id": "qa-01",
+    "topic": "QA",
+    "level": "easy",
+    "question": "What is the difference between severity and priority of a bug?",
+    "answer": "Severity is how much the bug hurts the product or user. Priority is how soon the team should fix it. A typo on the home page can be low severity but high priority.",
+    "follow_up": "Give an example of high severity and low priority.",
+    "red_flag": "Treating the two words as the same thing."
+  },
+  {
+    "id": "qa-02",
+    "topic": "QA",
+    "level": "easy",
+    "question": "What is boundary value analysis?",
+    "answer": "A test design technique: bugs often sit at the edges of input ranges, so you test at and just around each boundary. For an age field that accepts 18 to 60, test 17, 18, 19, 59, 60 and 61.",
+    "follow_up": "How does it relate to equivalence partitioning?",
+    "red_flag": "Listing random values instead of the edges."
+  },
+  {
+    "id": "qa-03",
+    "topic": "QA",
+    "level": "easy",
+    "question": "Regression testing vs retesting: what is the difference?",
+    "answer": "Retesting runs the failed test again to confirm one fix works. Regression testing runs a wider set of existing tests to check that the change did not break something else.",
+    "follow_up": "Which of the two is a good candidate for automation, and why?",
+    "red_flag": "Using the words as synonyms."
+  },
+  {
+    "id": "qa-04",
+    "topic": "QA",
+    "level": "medium",
+    "question": "Smoke test vs sanity test?",
+    "answer": "A smoke test is a quick, shallow check that the main functions of a new build work, so deeper testing is worth starting. A sanity test is a narrow check that a specific fix or change works as expected.",
+    "follow_up": "When would you reject a build before any further testing?",
+    "red_flag": "Saying both mean 'a quick test' with no difference in scope."
+  },
+  {
+    "id": "qa-05",
+    "topic": "QA",
+    "level": "medium",
+    "question": "What makes a good bug report?",
+    "answer": "A clear title, exact steps to reproduce, expected result, actual result, environment (build, browser or device), and evidence such as a screenshot or log. One bug per report.",
+    "follow_up": "How do you report a bug you cannot reproduce every time?",
+    "red_flag": "Vague text such as 'it does not work'."
+  },
+  {
+    "id": "data-01",
+    "topic": "Data",
+    "level": "medium",
+    "question": "What are the first checks you run on a new dataset?",
+    "answer": "Row count and column types, missing values per column, duplicate rows or keys, min and max of numeric columns for outliers, and the distinct values of key categories. Then compare totals to a trusted source.",
+    "follow_up": "What would you do if 30 percent of a column is empty?",
+    "red_flag": "Starting charts before checking quality."
+  },
+  {
+    "id": "data-02",
+    "topic": "Data",
+    "level": "medium",
+    "question": "In pandas, what is the difference between merge and concat?",
+    "answer": "merge joins tables side by side on key columns, like a SQL join. concat stacks DataFrames along rows or columns without matching on keys.",
+    "follow_up": "What does the how parameter of merge control?",
+    "red_flag": "Using concat when a key based join is needed."
+  },
+  {
+    "id": "data-03",
+    "topic": "Data",
+    "level": "hard",
+    "question": "What is data leakage in a model, and how do you avoid it?",
+    "answer": "Leakage is when information that would not be available at prediction time gets into training, so test scores look better than real performance. Split the data first, fit scalers and encoders on the training set only, and watch for features built from the target.",
+    "follow_up": "Give an example with time series data.",
+    "red_flag": "Scaling the whole dataset before the train and test split."
+  }
+]
